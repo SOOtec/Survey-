@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurveyEarn - Get Paid for Surveys</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #6b8cbc;
+            --light: #f5f7fa;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --free: #3498db;
+            --premium: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .badge-free {
+            background-color: var(--free);
+        }
+        
+        .badge-premium {
+            background-color: var(--premium);
+        }
+        
+        .payment-details {
+            background-color: #f0f7ff;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .payment-details p {
+            margin: 8px 0;
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        .step-number {
+            background-color: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-premium {
+            background-color: var(--premium);
+            color: white;
+        }
+        
+        .btn-premium:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .message-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .survey-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .survey-item {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .survey-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .survey-item.premium {
+            border: 2px solid var(--premium);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .survey-item.premium::before {
+            content: "PREMIUM";
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background-color: var(--premium);
+            color: white;
+            padding: 5px 30px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: rotate(45deg);
+        }
+        
+        .survey-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .survey-meta {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .survey-reward {
+            background-color: var(--success);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .survey-reward.premium {
+            background-color: var(--premium);
+        }
+        
+        .premium-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255,255,255,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        
+        .premium-icon {
+            font-size: 40px;
+            color: var(--premium);
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .survey-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">SurveyEarn</div>
+            <div class="tagline">Get paid for sharing your opinions</div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Free Surveys Section -->
+        <div class="card">
+            <div class="section-header">
+                <h2>Available Surveys</h2>
+                <span class="badge badge-free">FREE</span>
+            </div>
+            <p>Complete these surveys and earn money for your opinions.</p>
+            
+            <ul class="survey-list">
+                <li class="survey-item">
+                    <div class="survey-info">
+                        <h3>Consumer Preferences Survey</h3>
+                        <p>Share your opinions on various consumer products</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>15 questions</span>
+                        <span>10 min</span>
+                    </div>
+                    <div class="survey-reward">KSH 50</div>
+                </li>
+                <li class="survey-item">
+                    <div class="survey-info">
+                        <h3>Technology Usage Study</h3>
+                        <p>Tell us about your technology habits and preferences</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>12 questions</span>
+                        <span>8 min</span>
+                    </div>
+                    <div class="survey-reward">KSH 40</div>
+                </li>
+                <li class="survey-item">
+                    <div class="survey-info">
+                        <h3>Media Consumption Habits</h3>
+                        <p>Share how you consume news and entertainment</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>10 questions</span>
+                        <span>7 min</span>
+                    </div>
+                    <div class="survey-reward">KSH 35</div>
+                </li>
+            </ul>
+            
+            <button class="btn btn-primary btn-block" id="start-free-surveys-btn">Start Taking Free Surveys</button>
+        </div>
+        
+        <!-- Premium Surveys Section -->
+        <div class="card">
+            <div class="section-header">
+                <h2>Premium Surveys</h2>
+                <span class="badge badge-premium">PREMIUM</span>
+            </div>
+            <p>Unlock high-paying premium surveys with a small one-time payment.</p>
+            
+            <ul class="survey-list">
+                <li class="survey-item premium">
+                    <div class="survey-info">
+                        <h3>Financial Services Feedback</h3>
+                        <p>Help improve financial services in Kenya</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>25 questions</span>
+                        <span>15 min</span>
+                    </div>
+                    <div class="survey-reward premium">KSH 200</div>
+                    
+                    <div class="premium-overlay hidden" id="premium-overlay-1">
+                        <div class="premium-icon">🔒</div>
+                        <h3>Premium Survey</h3>
+                        <p>This survey requires premium access</p>
+                        <button class="btn btn-premium" onclick="showPaymentSection()">Unlock Premium</button>
+                    </div>
+                </li>
+                <li class="survey-item premium">
+                    <div class="survey-info">
+                        <h3>Healthcare Services Survey</h3>
+                        <p>Your experiences with healthcare providers in Kenya</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>30 questions</span>
+                        <span>20 min</span>
+                    </div>
+                    <div class="survey-reward premium">KSH 250</div>
+                    
+                    <div class="premium-overlay hidden" id="premium-overlay-2">
+                        <div class="premium-icon">🔒</div>
+                        <h3>Premium Survey</h3>
+                        <p>This survey requires premium access</p>
+                        <button class="btn btn-premium" onclick="showPaymentSection()">Unlock Premium</button>
+                    </div>
+                </li>
+                <li class="survey-item premium">
+                    <div class="survey-info">
+                        <h3>Market Research Study</h3>
+                        <p>In-depth research on consumer behavior trends</p>
+                    </div>
+                    <div class="survey-meta">
+                        <span>35 questions</span>
+                        <span>25 min</span>
+                    </div>
+                    <div class="survey-reward premium">KSH 300</div>
+                    
+                    <div class="premium-overlay hidden" id="premium-overlay-3">
+                        <div class="premium-icon">🔒</div>
+                        <h3>Premium Survey</h3>
+                        <p>This survey requires premium access</p>
+                        <button class="btn btn-premium" onclick="showPaymentSection()">Unlock Premium</button>
+                    </div>
+                </li>
+            </ul>
+            
+            <button class="btn btn-premium btn-block" id="unlock-premium-btn">Unlock Premium Surveys</button>
+        </div>
+        
+        <!-- Payment Verification Section -->
+        <div class="card hidden" id="payment-section">
+            <h2>Unlock Premium Surveys</h2>
+            <p>To access premium surveys, please complete the verification process below.</p>
+            
+            <div class="payment-details">
+                <p><span class="highlight">Step 1:</span> Make a payment of <span class="highlight">KSH 89</span> to:</p>
+                <p><span class="highlight">PayBill:</span> 200999</p>
+                <p><span class="highlight">Account Number:</span> 0051060106641</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <p>Open your M-Pesa menu on your phone</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <p>Select "Lipa Na M-Pesa"</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <p>Select "Pay Bill"</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <p>Enter Business No: <span class="highlight">200999</span></p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <p>Enter Account No: <span class="highlight">0051060106641</span></p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <p>Enter Amount: <span class="highlight">89</span></p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <p>Enter your M-Pesa PIN and confirm payment</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <p>Wait for confirmation message from M-Pesa</p>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="mpesa-message">Paste the complete M-Pesa confirmation message below:</label>
+                <textarea id="mpesa-message" placeholder="Example: JM61S6GK2L Confirmed. Ksh89.00 sent to SurveyEarn PayBill 200999 Account 0051060106641 on 15/9/2023 at 4:23 PM. New M-PESA balance is Ksh1,234. Transaction cost, Ksh0.00. Amount you can transact within the day is 299,911.00. To reverse, forward this message to 456."></textarea>
+            </div>
+            
+            <button class="btn btn-primary btn-block" id="verify-btn">Verify Payment</button>
+            
+            <div id="verification-message" class="message hidden"></div>
+        </div>
+        
+        <footer>
+            <p>SurveyEarn &copy; 2023 - Get paid for your opinions | Contact: support@surveyearn.co.ke</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentSection = document.getElementById('payment-section');
+            const verifyBtn = document.getElementById('verify-btn');
+            const mpesaMessage = document.getElementById('mpesa-message');
+            const verificationMessage = document.getElementById('verification-message');
+            const startFreeSurveysBtn = document.getElementById('start-free-surveys-btn');
+            const unlockPremiumBtn = document.getElementById('unlock-premium-btn');
+            
+            // Check if payment was already verified
+            const isVerified = localStorage.getItem('surveyPaymentVerified');
+            if (isVerified === 'true') {
+                unlockPremiumSurveys();
+            } else {
+                // Show premium overlays if not verified
+                document.querySelectorAll('.premium-overlay').forEach(overlay => {
+                    overlay.classList.remove('hidden');
+                });
+            }
+            
+            // Start free surveys button
+            startFreeSurveysBtn.addEventListener('click', function() {
+                alert('Starting free surveys... In a real application, this would open the survey interface.');
+                // In a real app, this would redirect to the free survey platform
+            });
+            
+            // Unlock premium button
+            unlockPremiumBtn.addEventListener('click', function() {
+                showPaymentSection();
+            });
+            
+            // Verify payment when button is clicked
+            verifyBtn.addEventListener('click', function() {
+                const message = mpesaMessage.value.trim();
+                
+                if (!message) {
+                    showMessage('Please paste the M-Pesa confirmation message.', 'error');
+                    return;
+                }
+                
+                // Validate the M-Pesa message format
+                if (validateMpesaMessage(message)) {
+                    // In a real application, this would send the message to a server for verification
+                    showMessage('Payment verified successfully! Unlocking premium surveys...', 'success');
+                    
+                    // Store verification status
+                    localStorage.setItem('surveyPaymentVerified', 'true');
+                    
+                    // Unlock premium surveys after a short delay
+                    setTimeout(unlockPremiumSurveys, 2000);
+                } else {
+                    showMessage('The M-Pesa message does not match the required payment details. Please check and try again.', 'error');
+                }
+            });
+            
+            // Function to validate M-Pesa message
+            function validateMpesaMessage(message) {
+                // Check for key components in the message
+                const hasAmount = message.includes('Ksh89') || message.includes('Ksh89.00') || message.includes('89.00');
+                const hasPaybill = message.includes('200999');
+                const hasAccount = message.includes('0051060106641');
+                
+                return hasAmount && hasPaybill && hasAccount;
+            }
+            
+            // Function to show message
+            function showMessage(text, type) {
+                verificationMessage.textContent = text;
+                verificationMessage.className = 'message';
+                
+                if (type === 'success') {
+                    verificationMessage.classList.add('message-success');
+                } else if (type === 'error') {
+                    verificationMessage.classList.add('message-error');
+                }
+                
+                verificationMessage.classList.remove('hidden');
+            }
+        });
+        
+        // Function to show payment section
+        function showPaymentSection() {
+            document.getElementById('payment-section').classList.remove('hidden');
+            document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Function to unlock premium surveys
+        function unlockPremiumSurveys() {
+            // Hide payment section
+            document.getElementById('payment-section').classList.add('hidden');
+            
+            // Hide premium overlays
+            document.querySelectorAll('.premium-overlay').forEach(overlay => {
+                overlay.classList.add('hidden');
+            });
+            
+            // Change unlock button to show premium is unlocked
+            const unlockBtn = document.getElementById('unlock-premium-btn');
+            unlockBtn.textContent = 'Premium Surveys Unlocked';
+            unlockBtn.classList.remove('btn-premium');
+            unlockBtn.classList.add('btn-success');
+            unlockBtn.disabled = true;
+            
+            alert('Premium surveys unlocked! You can now access all premium surveys.');
+        }
+    </script>
+</body>
+</html>
